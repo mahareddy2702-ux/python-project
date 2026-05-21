@@ -1,0 +1,35 @@
+student_registry = {
+    1001:("Mallela mahalakshmi", "Electronics", 2026),
+    1002:("Sanjana", "Computer Science", 2027), 
+    1003: ("Samyuktha", "Mechanical", 2027)
+}
+
+course_enrollments = {
+    1001: {"EC101", "MATH201"},
+    1002: {"CS202", "MATH201"},
+    1003: {"ME301", "PHY101"}
+} 
+
+grade_books = {
+    1001: [("EC101", 88), ("MATH201", 76)],
+    1002: [("CS202", 85), ("MATH201", 90)],
+    1003: [("ME301", 80), ("PHY101", 70)]
+}
+
+common = course_enrollments[1001].intersection(course_enrollments[1001])
+print("commom subjects:",common)
+
+total = 0
+for course,marks in grade_books[1001]:
+ total += marks 
+average = total/len(grade_books[1001])
+name = student_registry[1001]
+print(name,"average grade",average)
+
+print("university registry report")
+for student_id,details in student_registry.items():
+    name = details[0]
+    course = course_enrollments.get(student_id,set())
+    print("student_id:",student_id)
+    print("name:",name)
+    print("courses:",course)
